@@ -1,6 +1,6 @@
 # AWS SOC Home Lab
 
-A hands-on Security Operations Center lab built on AWS, running Wazuh as the SIEM with Windows and Linux endpoints. I use it to practice detection engineering:- run an attack against my own systems, investigate it like a real alert, and document what the detections caught and missed.
+A hands-on Security Operations Center lab built on AWS, running Wazuh as the SIEM with Windows and Linux endpoints. I use it to practice detection engineering: run an attack against my own systems, investigate it like a real alert, and document what the detections caught and missed.
 
 ## Architecture
 
@@ -11,7 +11,7 @@ A hands-on Security Operations Center lab built on AWS, running Wazuh as the SIE
 
 ```
                  AWS VPC (10.0.0.0/16)
-   My IP -RDP/SSH/443-> [ Wazuh server (t3.large) ]
+   My IP ──RDP/SSH/443──> [ Wazuh server (t3.large) ]
                                   ^   ^
                       agent 1514/1515 | | agent 1514/1515
                                   |   |
@@ -22,19 +22,27 @@ A hands-on Security Operations Center lab built on AWS, running Wazuh as the SIE
 
 | Technique | ATT&CK ID | What it tests | Writeup |
 |---|---|---|---|
-| Password Spraying | T1110.003 | Multiple failed logons followed by a success | [View](detections/T1110-password-spraying/README.md) |
+| Password Spraying | T1110.003 | Multiple failed logons followed by a success | [View](detections/T1110-password-spraying/writeup.md) |
 
 ## Repo layout
 
-- `setup/` — step-by-step build guide (AWS network, Wazuh, agents, Sysmon)
-- `configs/` — sanitized configuration snippets
-- `detections/` — one folder per attack, named by ATT&CK ID, with commands, the rules that fired, and screenshots
-- `tuning/` — detection-improvement ideas
-- `docs/` — architecture notes and diagram
+```
+aws-soc-home-lab/
+├── README.md
+├── LICENSE
+└── detections/
+    └── <ATTACK-ID-name>/       # e.g. T1053-scheduled-task-persistence
+        ├── writeup.md          # scenario, detection, screenshots, analysis
+        ├── attack-commands.md  # the commands used to run the attack
+        ├── tuning.md           # detection improvements and false-positive notes
+        └── screenshots/        # dashboard evidence
+```
+
+Each attack lives in its own folder under `detections/`, named by MITRE ATT&CK ID. New sessions add folders like `T1053-scheduled-task-persistence` or `T1136-account-creation`.
 
 ## Tools
 
-AWS EC2 · Wazuh · Sysmon · MITRE ATT&CK · KQL/DQL · Windows Event Logs
+AWS EC2 · Wazuh · Sysmon · MITRE ATT&CK · DQL · Windows Event Logs
 
 ## Cost note
 

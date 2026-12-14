@@ -20,7 +20,7 @@ Generated a burst of failed logons followed by a successful one (see attack-comm
 | 60122 | Logon Failure - Unknown user or bad password | 5 | Each individual failed logon (Event ID 4625) |
 | 60204 | Multiple Windows Logon Failures | 10 | Correlation rule: a burst of failures in a short window |
 
-Severity escalated from level 5 to level 10 once the failures clustered - how a SOC surfaces a brute-force attempt out of routine noise. The 4625 search shows 8 hits because rule 60204 is in that result with the individual 60122 failures, all on win-endpoint at 19:45.
+The severity jumped from level 5 to level 10 once the failures clustered together. That's the part that matters: one failed login is routine noise, but a burst of them in a short window is what Wazuh escalates so an analyst actually sees it. My 4625 search returned 8 hits because rule 60204 shows up in the results alongside the seven individual 60122 failures, all on win-endpoint at 19:45.
 
 ### The successful logon
 ![The successful logon following the failures](screenshots/logon-success.png)
@@ -29,7 +29,7 @@ Severity escalated from level 5 to level 10 once the failures clustered - how a 
 |---|---|---|---|
 | 60106 | Windows Logon Success | 3 | The successful logon that followed (Event ID 4624) |
 
-A success immediately after a failure burst is the "they got in" signal. The 4624 search also shows rule 92652 from my Administrator login about ten minutes earlier. That row is my own admin noise, not the spray.
+The success landing right after the failed burst is the signal I'd care about most as an analyst, since that's the point where a spray actually works. The 4624 search also picked up rule 92652 from my own Administrator login about ten minutes earlier. That one isn't part of the attack, it's my admin activity, and separating it out is exactly the kind of noise a real SOC has to filter.
 
 ## What was missed / noise
 My own earlier admin RDP login triggered rule 92652 ("possible pass-the-hash attack"). Expected admin activity, not an attack - tuning must separate legitimate admin behavior from real threats.

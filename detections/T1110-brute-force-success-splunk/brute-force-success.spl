@@ -1,0 +1,5 @@
+index=wineventlog (EventCode=4625 OR (EventCode=4624 Logon_Type=3)) Source_Network_Address!="-"
+| eval outcome=if(EventCode=4625,"fail","success")
+| bin _time span=10m
+| stats count(eval(outcome="fail")) as fails count(eval(outcome="success")) as successes values(Account_Name) as accounts by _time, Source_Network_Address
+| where fails>=5 AND successes>=1

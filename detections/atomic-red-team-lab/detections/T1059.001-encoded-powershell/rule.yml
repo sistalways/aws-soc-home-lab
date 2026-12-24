@@ -1,0 +1,23 @@
+title: PowerShell Encoded Command Execution
+id: a1f2e3d4-0001-4a1b-9c2d-powershellenc
+status: experimental
+description: Detects PowerShell launched with an encoded (base64) command, a common obfuscation and execution technique.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Girish Sista
+date: 2026/12/24
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\powershell.exe'
+  selection_flag:
+    CommandLine|re: '(?i)\s-e(c|nc|ncod|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}'
+  condition: selection_img and selection_flag
+falsepositives:
+  - Rare legitimate admin scripts or management tools that use encoded commands
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

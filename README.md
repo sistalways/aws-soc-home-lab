@@ -34,6 +34,7 @@ I use this AWS lab to practice detection engineering, alert investigation, vulne
 |---|---|---|---|
 | Password spraying | T1110.003 | Multiple failed logons followed by a success | [View](detections/T1110-password-spraying/writeup.md) |
 | Brute force followed by a successful logon (Splunk) | T1110 | 5+ failed logons (4625) then a success (4624) from one source, as a scheduled Splunk alert | [View](detections/T1110-brute-force-success-splunk/detection.md) |
+| Atomic Red Team detection lab | T1059.001, T1053.005, T1136.001, T1547.001 | 4 validated detections | [View](detections/atomic-red-team-lab/README.md) |
 
 ### Vulnerability Management
 
@@ -58,6 +59,7 @@ The same pattern is a scheduled Splunk search on the forwarded Security log: at 
 
 - Investigated a password spray in Wazuh: Event ID 4625 failures (rule 60122, level 5), the level 10 correlation (rule 60204), and the Event ID 4624 success (rule 60106). Marked rule 92652 on my admin RDP login as a false positive.
 - Stood up Splunk Enterprise on Ubuntu and a Universal Forwarder on the Windows DC, ingested Security and Sysmon logs into a wineventlog index, and wrote a scheduled SPL detection for a brute force followed by a successful logon (T1110). Worked through a non-root service account, a mis-saved inputs.conf, and a Security-log permission fix.
+- Built and validated four Atomic Red Team detections in Splunk (T1059.001, T1053.005, T1136.001, T1547.001), with Sigma rules and screenshots of each search and alert.
 - Prioritized Nessus findings with CVSS, the CISA KEV catalog and EPSS before remediating. None were listed in KEV. Closed sudo (USN-9804-1) and SMB signing (T1557.001). The rescan left python-pip (USN-9294-1) open: High 3 to 2, Medium 4 to 3.
 - In a second Nessus pass, removed python-pip because its fix was Ubuntu Pro (ESM) only and nothing in the lab used it, rather than enabling Ubuntu Pro. Closed BHI speculative execution (CVE-2022-0001) and accepted the Nessus SSL certificate (plugin 51192). High went from 2 to 0.
 - Promoted the Windows Server 2022 endpoint to a domain controller for `lab.local`, set lockout after 5 failed logons, deployed the logon banner GPO, and verified with `gpresult`, GPMC, and an RDP logon.
@@ -78,10 +80,17 @@ aws-soc-home-lab/
 │   │   ├── attack-commands.md
 │   │   ├── tuning.md
 │   │   └── screenshots/
-│   └── T1110-brute-force-success-splunk/
-│       ├── detection.md
-│       ├── brute-force-success.spl
-│       └── screenshots/
+│   ├── T1110-brute-force-success-splunk/
+│   │   ├── detection.md
+│   │   ├── brute-force-success.spl
+│   │   └── screenshots/
+│   └── atomic-red-team-lab/
+│       ├── README.md
+│       └── detections/
+│           └── <ATTACK-ID-name>/   # e.g. T1059.001-encoded-powershell
+│               ├── README.md
+│               ├── rule.yml
+│               └── screenshots/
 ├── vulnerability-management/
 │   ├── nessus-round-1-remediation/
 │   │   ├── writeup.md
@@ -100,7 +109,7 @@ aws-soc-home-lab/
 
 ## Tools
 
-AWS EC2 · Wazuh · Splunk · SPL · Sysmon · Nessus Essentials · Active Directory · Group Policy · MITRE ATT&CK · DQL · Windows Event Logs
+AWS EC2 · Wazuh · Splunk · SPL · Sysmon · Nessus Essentials · Active Directory · Group Policy · MITRE ATT&CK · DQL · Windows Event Logs · detection engineering · Atomic Red Team · MITRE ATT&CK emulation · Sigma rules · Splunk alerting
 
 ## Cost note
 

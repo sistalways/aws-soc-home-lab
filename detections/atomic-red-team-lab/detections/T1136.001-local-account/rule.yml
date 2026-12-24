@@ -1,0 +1,21 @@
+title: Local Account Creation
+id: c3d4e5f6-0003-4c3d-be4f-localacctcreate
+status: experimental
+description: Detects creation of a new local user account (Windows Security 4720), rare on servers and a common persistence step.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Girish Sista
+date: 2026/12/24
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Legitimate account provisioning during onboarding or by IT management tools
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001

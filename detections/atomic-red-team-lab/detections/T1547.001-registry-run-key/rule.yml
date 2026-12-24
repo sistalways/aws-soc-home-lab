@@ -1,0 +1,23 @@
+title: Registry Run Key Persistence
+id: d4e5f6a7-0004-4d4e-bf5a-runkeypersist
+status: experimental
+description: Detects a value written to a Run/RunOnce autostart registry key, a common persistence technique.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Girish Sista
+date: 2026/12/24
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  condition: selection
+falsepositives:
+  - Legitimate software registering itself to start on boot/logon
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001

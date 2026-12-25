@@ -1,5 +1,7 @@
 # Detection Engineering with Atomic Red Team
 
+Also detected in EDR: [T1059.001](../../edr/02-detections/T1059.001-encoded-powershell/), [T1053.005](../../edr/02-detections/T1053.005-scheduled-task/), [T1136.001](../../edr/02-detections/T1136.001-local-account/), [T1547.001](../../edr/02-detections/T1547.001-registry-run-key/).
+
 Running MITRE ATT&CK techniques against a Windows lab, validating the telemetry in
 Splunk, and writing a deployed, confirmed-firing detection for each. Four detections
 built, every one validated against live attack telemetry (screenshots in each folder).

@@ -1,0 +1,33 @@
+# LimaCharlie D&R Rule: Scheduled Task Creation
+# MITRE ATT&CK: T1053.005 (Scheduled Task/Job: Scheduled Task)
+# Namespace: general   Rule name: scheduled-task-create
+#
+# Fires when schtasks.exe creates a task. Mirrors the Splunk detection for the
+# same technique (see ../../../detections/).
+
+detect:
+  event: NEW_PROCESS
+  op: and
+  rules:
+    - op: ends with
+      path: event/FILE_PATH
+      value: schtasks.exe
+      case sensitive: false
+    - op: contains
+      path: event/COMMAND_LINE
+      value: /create
+      case sensitive: false
+
+respond:
+  - action: report
+    name: T1053.005 - Scheduled Task Created
+
+# Optional enrichment (non-destructive): attach recent sensor history to the detection.
+#   - action: task
+#     command: history_dump
+#
+# Tighten to suspicious tasks only (reduce noise) by adding a COMMAND_LINE match:
+#   - op: matches
+#     path: event/COMMAND_LINE
+#     re: '(?i)/ru\s+system|/sc\s+(onlogon|onstart)|/tr\s+"?(cmd|powershell)'
+#     case sensitive: false

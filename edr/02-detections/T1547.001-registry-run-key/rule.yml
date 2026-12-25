@@ -1,0 +1,34 @@
+# LimaCharlie D&R Rule: Registry Run Key Persistence
+# MITRE ATT&CK: T1547.001 (Boot or Logon Autostart Execution: Registry Run Keys)
+# Namespace: general   Rule name: registry-run-key
+#
+# Fires when reg.exe writes to a CurrentVersion\Run or RunOnce key. Mirrors the
+# Splunk/Sysmon detection for the same technique (see ../../../detections/).
+
+detect:
+  event: NEW_PROCESS
+  op: and
+  rules:
+    - op: ends with
+      path: event/FILE_PATH
+      value: reg.exe
+      case sensitive: false
+    - op: contains
+      path: event/COMMAND_LINE
+      value: add
+      case sensitive: false
+    - op: matches
+      path: event/COMMAND_LINE
+      re: '(?i)currentversion\\run(once)?'
+
+respond:
+  - action: report
+    name: T1547.001 - Registry Run Key Persistence
+
+# Optional enrichment (non-destructive): attach recent sensor history.
+#   - action: task
+#     command: history_dump
+#
+# Stronger native option to explore: the AUTORUN_CHANGE event catches persistence
+# regardless of the tool that writes it (reg.exe, PowerShell, direct API), not
+# just reg.exe command lines.

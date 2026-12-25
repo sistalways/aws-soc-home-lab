@@ -1,0 +1,37 @@
+# LimaCharlie D&R Rule: Local Account Creation
+# MITRE ATT&CK: T1136.001 (Create Account: Local Account)
+# Namespace: general   Rule name: local-account-create
+#
+# Fires when net.exe or net1.exe adds a local user. net.exe internally invokes
+# net1.exe, so both are matched. Mirrors the Splunk detection (see ../../../detections/).
+
+detect:
+  event: NEW_PROCESS
+  op: and
+  rules:
+    - op: or
+      rules:
+        - op: ends with
+          path: event/FILE_PATH
+          value: net.exe
+          case sensitive: false
+        - op: ends with
+          path: event/FILE_PATH
+          value: net1.exe
+          case sensitive: false
+    - op: contains
+      path: event/COMMAND_LINE
+      value: user
+      case sensitive: false
+    - op: contains
+      path: event/COMMAND_LINE
+      value: /add
+      case sensitive: false
+
+respond:
+  - action: report
+    name: T1136.001 - Local Account Created
+
+# Optional enrichment (non-destructive): attach recent sensor history.
+#   - action: task
+#     command: history_dump

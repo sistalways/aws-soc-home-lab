@@ -1,5 +1,7 @@
 # Suspicious Scheduled Task Creation
 
+Also detected in EDR: [../../../../edr/02-detections/T1053.005-scheduled-task/](../../../../edr/02-detections/T1053.005-scheduled-task/)
+
 **MITRE ATT&CK: [T1053.005 - Scheduled Task/Job: Scheduled Task](https://attack.mitre.org/techniques/T1053/005/)**
 
 ## What was run

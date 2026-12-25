@@ -1,0 +1,29 @@
+# LimaCharlie D&R Rule: Encoded PowerShell Command
+# MITRE ATT&CK: T1059.001 (Command and Scripting Interpreter: PowerShell)
+# Namespace: general   Rule name: encoded-powershell
+#
+# Fires when a powershell.exe process is created with an encoded-command flag
+# (-e / -enc / -encodedcommand) followed by a base64 blob. This mirrors the
+# Splunk detection for the same technique (see ../../../detections/).
+
+detect:
+  event: NEW_PROCESS
+  op: and
+  rules:
+    - op: ends with
+      path: event/FILE_PATH
+      value: powershell.exe
+      case sensitive: false
+    - op: matches
+      path: event/COMMAND_LINE
+      re: '(?i)\s-e(c|nc|ncod|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}'
+      case sensitive: false
+
+respond:
+  - action: report
+    name: T1059.001 - Encoded PowerShell Command
+
+# Optional enrichment response (non-destructive): automatically attach the
+# sensor's recent event history to the detection for faster triage.
+#   - action: task
+#     command: history_dump

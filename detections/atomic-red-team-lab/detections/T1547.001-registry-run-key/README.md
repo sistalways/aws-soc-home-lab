@@ -1,5 +1,7 @@
 # Registry Run Key Persistence
 
+Also detected in EDR: [../../../../edr/02-detections/T1547.001-registry-run-key/](../../../../edr/02-detections/T1547.001-registry-run-key/)
+
 **MITRE ATT&CK: [T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys](https://attack.mitre.org/techniques/T1547/001/)**
 
 ## What was run

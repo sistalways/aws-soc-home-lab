@@ -1,5 +1,7 @@
 # Local Account Creation
 
+Also detected in EDR: [../../../../edr/02-detections/T1136.001-local-account/](../../../../edr/02-detections/T1136.001-local-account/)
+
 **MITRE ATT&CK: [T1136.001 - Create Account: Local Account](https://attack.mitre.org/techniques/T1136/001/)**
 
 ## What was run
